@@ -4,6 +4,8 @@ DROP TABLE IF EXISTS membresia_vip;
 DROP TABLE IF EXISTS delivery;
 DROP TABLE IF EXISTS detalle_venta;
 DROP TABLE IF EXISTS venta;
+DROP TABLE IF EXISTS stock_tienda;
+DROP TABLE IF EXISTS tienda;
 DROP TABLE IF EXISTS task;
 DROP TABLE IF EXISTS producto;
 DROP TABLE IF EXISTS categoria;
@@ -40,6 +42,27 @@ CREATE TABLE producto (
     id_categoria BIGINT,
     CONSTRAINT chk_producto_stock CHECK (stock >= 0),
     CONSTRAINT fk_producto_categoria FOREIGN KEY (id_categoria) REFERENCES categoria(id)
+);
+
+-- 3.1 Tabla Tienda (borrado lógico con activo)
+CREATE TABLE tienda (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    direccion VARCHAR(255) NOT NULL,
+    distrito VARCHAR(255) NOT NULL,
+    activo BOOLEAN DEFAULT TRUE NOT NULL
+);
+
+-- 3.2 Tabla Stock por tienda (el stock real vive aquí)
+CREATE TABLE stock_tienda (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id_producto BIGINT NOT NULL,
+    id_tienda BIGINT NOT NULL,
+    cantidad INT NOT NULL DEFAULT 0,
+    CONSTRAINT chk_stock_tienda_cantidad CHECK (cantidad >= 0),
+    CONSTRAINT uq_stock_tienda_producto_tienda UNIQUE (id_producto, id_tienda),
+    CONSTRAINT fk_stock_tienda_producto FOREIGN KEY (id_producto) REFERENCES producto(id),
+    CONSTRAINT fk_stock_tienda_tienda FOREIGN KEY (id_tienda) REFERENCES tienda(id)
 );
 
 -- 4. Tabla Venta

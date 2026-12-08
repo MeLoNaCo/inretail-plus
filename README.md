@@ -1,4 +1,4 @@
-# Proyecto: Sistema De Ventas De Artículos Electrónicos Hero Games
+# Proyecto: Sistema de Súper y Farmacia con Retiro en Tienda InRetail+
 
 ## Integrantes
 
@@ -10,11 +10,11 @@
 
 ## Descripción
 
-**Hero Games** será un sistema web para la venta de artículos electrónicos. Permitirá a los clientes consultar productos, gestionar un carrito y realizar compras; además, contará con un panel administrativo para controlar productos, ventas, usuarios y stock.
+**InRetail+** es un sistema web de venta online de supermercado y farmacia. Permitirá a los clientes consultar productos, gestionar un carrito y realizar compras con retiro en tienda; además, contará con un panel administrativo para controlar productos, ventas, usuarios, tiendas y stock por tienda.
 
 ## Objetivo
 
-Desarrollar una plataforma web responsive que centralice la venta de artículos electrónicos y facilite la administración del catálogo y las operaciones de la tienda.
+Desarrollar una plataforma web responsive que centralice la venta online de productos de supermercado y farmacia, con stock por tienda y retiro en tienda.
 
 ## Tecnologías
 
@@ -27,11 +27,11 @@ Desarrollar una plataforma web responsive que centralice la venta de artículos 
 
 ## Estado actual
 
-El proyecto se encuentra en el **Avance 1: Diseño e interfaces frontend**. Actualmente se están implementando las vistas y recursos del frontend con HTML5, CSS3 y Bootstrap, dejando las plantillas preparadas para su futura integración con Thymeleaf y Spring Boot.
+El proyecto se encuentra implementado con **Spring Boot, Thymeleaf, JPA, Spring Security y H2**. Incluye catálogo, carrito, checkout, panel administrativo, tiendas y stock por tienda.
 
-## Ejecución de las interfaces
+## Ejecución
 
-Para visualizar las interfaces actuales, abrir el archivo `index.html` en un navegador web.
+Ejecutar `.\mvnw.cmd spring-boot:run` y abrir `http://localhost:8086`. La base H2 en memoria se reinicia en cada arranque y carga los datos de ejemplo desde `data.sql`.
 
 
 ## Avance 1: Diseño e interfaces frontend
@@ -89,8 +89,8 @@ Proyecto---Marcos-de-desarrollo-web/
 ├── src/
 │   └── main/
 │       ├── java/                         # Siguientes avances: backend Spring Boot
-│       │   └── com/herogames/
-│       │       ├── HeroGamesApplication.java
+│       │   └── com/inretailplus/
+│       │       ├── InRetail+Application.java
 │       │       ├── controlador/
 │       │       ├── servicios/
 │       │       ├── repositorio/

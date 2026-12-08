@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hero Games - Productos</title>
+    <title>InRetail+ - Productos</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -16,7 +16,7 @@
 <!-- Barra superior (solo móvil) -->
 <nav class="navbar bg-body-tertiary border-bottom d-md-none">
     <div class="container-fluid">
-        <span class="navbar-brand fst-italic text-info mb-0">Hero Games</span>
+        <span class="navbar-brand fst-italic text-info mb-0">InRetail+</span>
         <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"
                 aria-controls="sidebarMenu" aria-label="Abrir menú">
             <span class="navbar-toggler-icon"></span>
@@ -44,7 +44,7 @@
                             <th>Nombre</th>
                             <th>Categoría</th>
                             <th>Precio</th>
-                            <th>Stock</th>
+                            <th>Stock total</th>
                             <th>Estado</th>
                             <th>Acciones</th></tr>
                         </thead>
@@ -61,6 +61,7 @@
                                 <div class="d-flex gap-1 align-items-center">
                                     <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" th:data-bs-target="'#modalProd' + ${p.id}">Ver</button>
                                     <a th:href="@{/admin/productos/editar/{id}(id=${p.id})}" class="btn btn-sm btn-outline-info">Editar</a>
+                                    <a th:href="@{/admin/productos/{id}/stock(id=${p.id})}" class="btn btn-sm btn-outline-success">Stock</a>
                                 </div>
                             </td>
                         </tr>
