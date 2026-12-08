@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Games - Editar reseña</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body class="bg-body-tertiary">
+
+<nav class="navbar bg-body-tertiary border-bottom d-md-none">
+    <div class="container-fluid">
+        <span class="navbar-brand fst-italic text-info mb-0">Hero Games</span>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"
+                aria-controls="sidebarMenu" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row min-vh-100">
+
+        <aside th:replace="~{fragments/admin-sidebar :: admin-sidebar('resenas')}"></aside>
+
+        <main class="col-md-9 col-xl-10 p-3 p-md-4">
+            <h2 class="mb-4 fs-3">Editar reseña</h2>
+
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}">Error</div>
+
+            <div class="card border-0 shadow-sm" style="max-width: 640px;">
+                <div class="card-body">
+                    <p class="mb-1"><strong>Producto:</strong> <span th:text="${resena.producto.nombre}">Producto</span></p>
+                    <p class="mb-3"><strong>Cliente:</strong>
+                        <span th:text="${resena.usuario.nombre} + ' (' + ${resena.usuario.email} + ')'">Cliente</span></p>
+
+                    <form th:action="@{/admin/resenas/editar}" method="post">
+                        <input type="hidden" name="id" th:value="${resena.id}">
+                        <div class="mb-3">
+                            <label for="calificacion" class="form-label">Calificación</label>
+                            <select id="calificacion" name="calificacion" class="form-select" required>
+                                <option th:each="n : ${#numbers.sequence(5, 1, -1)}" th:value="${n}"
+                                        th:selected="${resena.calificacion == n}"
+                                        th:text="${n} + (${n == 1} ? ' estrella' : ' estrellas')">5 estrellas</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="comentario" class="form-label">Comentario</label>
+                            <textarea id="comentario" name="comentario" class="form-control" rows="4"
+                                      maxlength="1000" th:text="${resena.comentario}"></textarea>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                            <a th:href="@{/admin/resenas}" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

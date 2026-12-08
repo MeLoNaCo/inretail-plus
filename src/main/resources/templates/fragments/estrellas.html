@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Estrellas con medias (valor 0-5) y, opcionalmente, el total de reseñas -->
+<span th:fragment="estrellas(valor, total)" class="text-warning text-nowrap" th:title="${valor} + ' de 5'">
+    <i th:each="i : ${#numbers.sequence(1, 5)}" class="bi"
+       th:classappend="${i <= valor} ? 'bi-star-fill' : (${i - 0.5 <= valor} ? 'bi-star-half' : 'bi-star')"></i>
+    <span class="text-secondary ms-1"
+          th:text="${#numbers.formatDecimal(valor, 1, 'POINT', 1, 'POINT')} + ' (' + ${total} + ')'">4.5 (2)</span>
+</span>
+
+</body>
+</html>

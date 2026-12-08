@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Cuenta - Hero Games</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}" href="../css/estilos.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<header th:replace="~{fragments/navbar :: navbar}">
+</header>
+
+<main class="container my-4 flex-grow-1">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <img th:src="@{/img/Herogameslogo.png}" src="../img/Herogameslogo.png"
+             class="rounded" width="72" height="72" alt="Avatar">
+        <div>
+            <h1 class="h3 text-dark mb-0">Mi cuenta</h1>
+            <p class="text-secondary mb-0">Gestiona tu perfil, pedidos y seguridad</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <aside class="col-lg-3">
+            <div class="card bg-body-tertiary border-secondary p-3">
+                <div class="nav flex-column nav-pills gap-2" role="tablist">
+                    <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#cta-perfil"
+                            type="button" role="tab">
+                        <i class="bi bi-person me-2"></i>Perfil
+                    </button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#cta-direccion"
+                            type="button" role="tab">
+                        <i class="bi bi-geo-alt me-2"></i>Dirección y envío
+                    </button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#cta-pedidos"
+                            type="button" role="tab">
+                        <i class="bi bi-bag me-2"></i>Mis pedidos
+                    </button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#cta-ajustes"
+                            type="button" role="tab">
+                        <i class="bi bi-sliders me-2"></i>Ajustes
+                    </button>
+                    <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#cta-seguridad"
+                            type="button" role="tab">
+                        <i class="bi bi-shield-lock me-2"></i>Seguridad
+                    </button>
+                </div>
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}"
+                   class="btn btn-outline-warning w-100 mt-2">
+                    <i class="bi bi-speedometer2 me-2"></i>Admin
+                </a>
+            </div>
+        </aside>
+
+        <section class="col-lg-9">
+            <div class="tab-content">
+
+                <div class="tab-pane fade show active" id="cta-perfil" role="tabpanel">
+                    <div class="card bg-white text-dark border-secondary">
+                        <div class="card-body">
+                            <h2 class="h5 text-info mb-3">Datos personales</h2>
+                            <div th:if="${errorPerfil}" class="alert alert-danger" th:text="${errorPerfil}">Error</div>
+                            <div th:if="${okPerfil}" class="alert alert-success" th:text="${okPerfil}">OK</div>
+                            <form th:action="@{/cuenta/perfil}" method="post">
+                                <div class="mb-3">
+                                    <label class="form-label">Avatar</label>
+                                    <input type="file" class="form-control" accept="image/*">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre</label>
+                                    <input type="text" name="nombre" required class="form-control"
+                                           th:value="${usuario.nombre}" placeholder="Tu nombre">
+                                </div>
+                                <div class="row g-3 mt-1">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Correo electrónico</label>
+                                        <input type="email" name="email" required class="form-control"
+                                               th:value="${usuario.email}" placeholder="nombre@ejemplo.com">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Teléfono</label>
+                                        <input type="tel" name="telefono" class="form-control"
+                                               th:value="${usuario.telefono}" placeholder="+51 999 999 999"
+                                               pattern="\+?[0-9 ]{7,15}"
+                                               title="Solo números, + inicial opcional, entre 7 y 15 dígitos">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary mt-3">Guardar cambios</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="cta-direccion" role="tabpanel">
+                    <div class="card bg-white text-dark border-secondary">
+                        <div class="card-body">
+                            <h2 class="h5 text-info mb-3">Dirección y envío</h2>
+                            <form onsubmit="return false;">
+                                <div class="row g-3">
+                                    <div class="col-md-8">
+                                        <label class="form-label">Calle y número</label>
+                                        <input type="text" class="form-control" placeholder="Av. Siempre Viva 123">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Dpto / Int</label>
+                                        <input type="text" class="form-control" placeholder="Dpto 402">
+                                    </div>
+                                </div>
+                                <div class="mb-3 mt-3">
+                                    <label class="form-label">Referencia</label>
+                                    <input type="text" class="form-control" placeholder="Frente al parque...">
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Ciudad</label>
+                                        <input type="text" class="form-control" placeholder="Lima">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Distrito</label>
+                                        <input type="text" class="form-control" placeholder="Miraflores">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Código postal</label>
+                                        <input type="text" class="form-control" placeholder="15074">
+                                    </div>
+                                </div>
+                                <div class="row g-3 mt-1">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Comprobante</label>
+                                        <select class="form-select">
+                                            <option>Boleta</option>
+                                            <option>Factura</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">RUC (solo factura)</label>
+                                        <input type="text" class="form-control" placeholder="20123456789">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary mt-3">Guardar dirección</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="cta-pedidos" role="tabpanel">
+                    <div class="card bg-white text-dark border-secondary">
+                        <div class="card-body">
+                            <h2 class="h5 text-info mb-3">Mis pedidos</h2>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead>
+                                    <tr>
+                                        <th>Pedido</th>
+                                        <th>Fecha</th>
+                                        <th>Total</th>
+                                        <th>Estado</th>
+                                        <th></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr th:each="v : ${misPedidos}">
+                                        <td th:text="'#' + ${#numbers.formatInteger(v.id, 4)}">#0001</td>
+                                        <td th:text="${#temporals.format(v.fecha, 'dd/MM/yyyy')}">fecha</td>
+                                        <td class="text-success fw-bold"
+                                            th:text="'S/ ' + ${#numbers.formatDecimal(v.total, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td>
+                                        <td><span class="badge bg-success" th:text="${v.estado}">PAGADO</span></td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal"
+                                                    th:data-bs-target="'#modalVenta' + ${v.id}">Ver detalle</button>
+                                            <button class="btn btn-sm btn-outline-secondary">
+                                                <i class="bi bi-file-earmark-pdf"></i> PDF
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr th:if="${#lists.isEmpty(misPedidos)}">
+                                        <td colspan="5" class="text-center text-secondary">Aún no tienes pedidos.</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="text-secondary small mb-0">El detalle de artículos por pedido se abre con Ver detalle.</p>
+                        </div>
+                    </div>
+
+                    <div th:each="v : ${misPedidos}" class="modal fade" th:id="'modalVenta' + ${v.id}"
+                         tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content bg-dark text-light border-secondary">
+                                <div class="modal-header">
+                                    <h5 class="modal-title"
+                                        th:text="'Pedido #' + ${#numbers.formatInteger(v.id, 4)}">Pedido</h5>
+                                    <button type="button" class="btn-close btn-close-white"
+                                            data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p class="text-secondary small"
+                                       th:text="${#temporals.format(v.fecha, 'dd/MM/yyyy HH:mm')}">fecha</p>
+                                    <p class="text-secondary small mb-2"
+                                       th:text="'Envío: ' + ${v.direccion}">Envío</p>
+                                    <table class="table table-sm align-middle">
+                                        <thead>
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Cant.</th>
+                                            <th>Subtotal</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr th:each="d : ${v.detalles}">
+                                            <td th:text="${d.producto.nombre}">Producto</td>
+                                            <td th:text="${d.cantidad}">1</td>
+                                            <td th:text="'S/ ' + ${#numbers.formatDecimal(d.subtotal, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="d-flex justify-content-between fw-bold">
+                                        <span>Total</span>
+                                        <span class="text-success"
+                                              th:text="'S/ ' + ${#numbers.formatDecimal(v.total, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</span>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="cta-ajustes" role="tabpanel">
+                    <div class="card bg-white text-dark border-secondary">
+                        <div class="card-body">
+                            <h2 class="h5 text-info mb-3">Apariencia y notificaciones</h2>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" role="switch" id="temaOscuro" checked>
+                                <label class="form-check-label" for="temaOscuro">Modo oscuro</label>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" role="switch" id="notiPedidos" checked>
+                                <label class="form-check-label" for="notiPedidos">Avisarme por correo el estado de mis pedidos</label>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" role="switch" id="notiOfertas">
+                                <label class="form-check-label" for="notiOfertas">Recibir ofertas y novedades</label>
+                            </div>
+                            <button class="btn btn-primary">Guardar preferencias</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="cta-seguridad" role="tabpanel">
+                    <div class="card bg-white text-dark border-secondary">
+                        <div class="card-body">
+                            <h2 class="h5 text-info mb-3">Seguridad</h2>
+                            <form onsubmit="return false;">
+                                <div class="mb-3">
+                                    <label class="form-label">Contraseña actual</label>
+                                    <input type="password" class="form-control" placeholder="••••••••">
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nueva contraseña</label>
+                                        <input type="password" class="form-control" placeholder="••••••••">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Confirmar contraseña</label>
+                                        <input type="password" class="form-control" placeholder="••••••••">
+                                    </div>
+                                </div>
+                                <button class="btn btn-warning mt-3">Cambiar contraseña</button>
+                            </form>
+                            <hr class="border-secondary">
+                            <form th:action="@{/logout}" method="post">
+                                <button type="submit" class="btn btn-outline-danger w-100">Cerrar sesión</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <a th:href="@{/cuenta/seguimiento}" class="btn btn-outline-info">
+                        <i class="bi bi-truck me-1"></i>Seguimiento
+                    </a>
+                    <a th:href="@{/cuenta/vip}" class="btn btn-outline-warning">
+                        <i class="bi bi-star me-1"></i>Mi membresía
+                    </a>
+                    <a th:href="@{/cuenta/reclamos}" class="btn btn-outline-danger">
+                        <i class="bi bi-exclamation-circle me-1"></i>Mis reclamos
+                    </a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}">
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
