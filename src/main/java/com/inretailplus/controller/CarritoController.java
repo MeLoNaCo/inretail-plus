@@ -5,6 +5,7 @@ import com.inretailplus.model.Venta;
 import com.inretailplus.service.CarritoService;
 import com.inretailplus.service.MembresiaVipService;
 import com.inretailplus.service.ProductoService;
+import com.inretailplus.service.StockTiendaService;
 import com.inretailplus.service.UsuarioService;
 import com.inretailplus.service.VentaService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,6 +15,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class CarritoController {
@@ -23,17 +25,20 @@ public class CarritoController {
     private final VentaService ventaService;
     private final UsuarioService usuarioService;
     private final MembresiaVipService membresiaVipService;
+    private final StockTiendaService stockTiendaService;
 
     public CarritoController(CarritoService carritoService,
                              ProductoService productoService,
                              VentaService ventaService,
                              UsuarioService usuarioService,
-                             MembresiaVipService membresiaVipService) {
+                             MembresiaVipService membresiaVipService,
+                             StockTiendaService stockTiendaService) {
         this.carritoService = carritoService;
         this.productoService = productoService;
         this.ventaService = ventaService;
         this.usuarioService = usuarioService;
         this.membresiaVipService = membresiaVipService;
+        this.stockTiendaService = stockTiendaService;
     }
 
     @GetMapping("carrito")
@@ -96,7 +101,10 @@ public class CarritoController {
         model.addAttribute("descuento", descuento);
         model.addAttribute("igv", igv);
         model.addAttribute("envio", envio);
+        model.addAttribute("envioDomicilio", envio);
         model.addAttribute("totalPagar", totalPagar);
+        model.addAttribute("tiendasDisponibles",
+                stockTiendaService.tiendasConStockSuficiente(carritoService.listar()));
 
         return "tienda/checkout";
     }
@@ -113,8 +121,12 @@ public class CarritoController {
 
     @PostMapping("/checkout/confirmar")
     public String confirmar(@RequestParam String nombre,
-                            @RequestParam String direccion,
-                            Authentication auth) {
+                            @RequestParam(required = false) String direccion,
+                            @RequestParam(defaultValue = "DOMICILIO") String modalidad,
+                            @RequestParam(required = false) Long idTienda,
+                            @RequestParam(defaultValue = "false") boolean retiroAsistido,
+                            Authentication auth,
+                            RedirectAttributes redirect) {
         if (carritoService.listar().isEmpty()) {
             return "redirect:/carrito";
         }
@@ -123,13 +135,23 @@ public class CarritoController {
         int descuentoPct = membresiaVipService.descuentoPorNivel(nivel);
 
         double subtotalFinal = carritoService.total() * (100 - descuentoPct) / 100.0;
-        double envio = membresiaVipService.envioGratis(nivel)
-                ? 0.0
-                : carritoService.calcularEnvio(subtotalFinal);
+        double envio;
+        if (VentaService.RETIRO_EXPRESS.equals(modalidad)) {
+            envio = 0.0;
+        } else {
+            envio = membresiaVipService.envioGratis(nivel)
+                    ? 0.0
+                    : carritoService.calcularEnvio(subtotalFinal);
+        }
 
-        Venta venta = ventaService.crearVenta(usuario, carritoService.listar(),
-                nombre, direccion, envio, descuentoPct);
-        carritoService.vaciar();
-        return "redirect:/pago-resultado?id=" + venta.getId();
+        try {
+            Venta venta = ventaService.crearPedido(usuario, carritoService.listar(),
+                    nombre, direccion, modalidad, idTienda, retiroAsistido, envio, descuentoPct);
+            carritoService.vaciar();
+            return "redirect:/pago-resultado?id=" + venta.getId();
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            redirect.addFlashAttribute("error", e.getMessage());
+            return "redirect:/checkout";
+        }
     }
 }

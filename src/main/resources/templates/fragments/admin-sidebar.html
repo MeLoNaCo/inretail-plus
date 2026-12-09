@@ -38,6 +38,10 @@
                            th:href="@{/admin}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" th:classappend="${activa == 'pedidos'} ? 'active'"
+                           th:href="@{/admin/pedidos}"><i class="bi bi-basket me-2"></i>Pedidos</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" th:classappend="${activa == 'compras'} ? 'active'"
                            th:href="@{/admin/compras}"><i class="bi bi-bag me-2"></i>Compras</a>
                     </li>
@@ -83,11 +87,16 @@
                     </li>
                 </ul>
                 <div class="pt-4"></div>
-                <form th:action="@{/logout}" method="post" class="mt-auto">
-                    <button type="submit" class="btn btn-outline-secondary w-100">
-                        <i class="bi bi-box-arrow-right me-2"></i>salir
-                    </button>
-                </form>
+                <div class="mt-auto d-grid gap-2">
+                    <a class="btn btn-outline-info w-100" th:href="@{/}">
+                        <i class="bi bi-shop me-2"></i>Ir a la tienda
+                    </a>
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </aside>

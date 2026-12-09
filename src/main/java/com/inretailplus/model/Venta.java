@@ -18,7 +18,13 @@ public class Venta {
     private double descuento;
     private double igv;
     private double totalPagar;
-    private String estado = "PAGADO";
+    private String estado = "RECIBIDO";
+    private Long idTienda;
+    private String tiendaNombre;
+    private String modalidad;
+    private String codigoRetiro;
+    private boolean retiroAsistido;
+    private LocalDateTime fechaEstimadaRetiro;
 
     public Venta() {
     }
@@ -70,6 +76,55 @@ public class Venta {
 
     public String getEstado() { return estado; }
     public void setEstado(String estado) { this.estado = estado; }
+
+    public Long getIdTienda() { return idTienda; }
+    public void setIdTienda(Long idTienda) { this.idTienda = idTienda; }
+
+    public String getTiendaNombre() { return tiendaNombre; }
+    public void setTiendaNombre(String tiendaNombre) { this.tiendaNombre = tiendaNombre; }
+
+    public String getModalidad() { return modalidad; }
+    public void setModalidad(String modalidad) { this.modalidad = modalidad; }
+
+    public String getCodigoRetiro() { return codigoRetiro; }
+    public void setCodigoRetiro(String codigoRetiro) { this.codigoRetiro = codigoRetiro; }
+
+    public boolean isRetiroAsistido() { return retiroAsistido; }
+    public void setRetiroAsistido(boolean retiroAsistido) { this.retiroAsistido = retiroAsistido; }
+
+    public LocalDateTime getFechaEstimadaRetiro() { return fechaEstimadaRetiro; }
+    public void setFechaEstimadaRetiro(LocalDateTime fechaEstimadaRetiro) { this.fechaEstimadaRetiro = fechaEstimadaRetiro; }
+
+    public boolean isRetiro() { return "RETIRO_EXPRESS".equals(modalidad); }
+
+    public String getEstadoEtiqueta() {
+        if (estado == null) {
+            return "";
+        }
+        return switch (estado) {
+            case "RECIBIDO" -> "Recibido";
+            case "LISTO" -> "Listo para retiro";
+            case "ENTREGADO" -> "Entregado";
+            case "CANCELADO" -> "Cancelado";
+            default -> estado;
+        };
+    }
+
+    public int getPasoEstado() {
+        if (estado == null) {
+            return 0;
+        }
+        return switch (estado) {
+            case "RECIBIDO" -> 1;
+            case "LISTO" -> 2;
+            case "ENTREGADO" -> 3;
+            default -> 0;
+        };
+    }
+
+    public String getModalidadEtiqueta() {
+        return "RETIRO_EXPRESS".equals(modalidad) ? "Retiro express" : "Domicilio";
+    }
 
     public Double getTotal() {
         if (detalles == null || detalles.isEmpty()) {

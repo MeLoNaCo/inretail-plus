@@ -46,7 +46,7 @@
                                 <option th:each="v : ${misPedidos}"
                                         th:if="${v != null and v.id != null}"
                                         th:value="${v.id}"
-                                        th:text="'#HG-' + ${v.id}">Pedido</option>
+                                        th:text="'#IN-' + ${v.id}">Pedido</option>
                             </select>
                         </div>
                         <div class="mb-3">
@@ -72,7 +72,7 @@
                                           th:classappend="${r.estado == 'RESUELTO'} ? 'text-bg-success' : (${r.estado == 'EN_REVISION'} ? 'text-bg-info' : 'text-bg-warning')"
                                           th:text="${r.estado}">REGISTRADO</span>
                                     <span th:if="${r.idVenta != null}" class="text-secondary small"
-                                          th:text="'Pedido #HG-' + ${r.idVenta}"></span>
+                                          th:text="'Pedido #IN-' + ${r.idVenta}"></span>
                                 </div>
                                 <small class="text-secondary"
                                        th:text="${r.fechaCreacion != null} ? ${#temporals.format(r.fechaCreacion, 'dd/MM/yyyy HH:mm')} : '—'">fecha</small>

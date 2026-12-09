@@ -27,6 +27,22 @@ public class VentaEntity {
     private String nombreComprador;
     private String direccion;
 
+    @ManyToOne
+    @JoinColumn(name = "id_tienda")
+    private TiendaEntity tienda;
+
+    @Column(name = "modalidad")
+    private String modalidad;
+
+    @Column(name = "codigo_retiro", unique = true)
+    private String codigoRetiro;
+
+    @Column(name = "retiro_asistido")
+    private boolean retiroAsistido;
+
+    @Column(name = "fecha_estimada_retiro")
+    private LocalDateTime fechaEstimadaRetiro;
+
     @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DetalleVentaEntity> detalles = new ArrayList<>();
 
@@ -34,7 +50,7 @@ public class VentaEntity {
     private double descuento;
     private double igv;
     private double totalPagar;
-    private String estado = "PAGADO";
+    private String estado = "RECIBIDO";
 
     public VentaEntity() {
     }
@@ -96,6 +112,46 @@ public class VentaEntity {
 
     public void setDireccion(String direccion) {
         this.direccion = direccion;
+    }
+
+    public TiendaEntity getTienda() {
+        return tienda;
+    }
+
+    public void setTienda(TiendaEntity tienda) {
+        this.tienda = tienda;
+    }
+
+    public String getModalidad() {
+        return modalidad;
+    }
+
+    public void setModalidad(String modalidad) {
+        this.modalidad = modalidad;
+    }
+
+    public String getCodigoRetiro() {
+        return codigoRetiro;
+    }
+
+    public void setCodigoRetiro(String codigoRetiro) {
+        this.codigoRetiro = codigoRetiro;
+    }
+
+    public boolean isRetiroAsistido() {
+        return retiroAsistido;
+    }
+
+    public void setRetiroAsistido(boolean retiroAsistido) {
+        this.retiroAsistido = retiroAsistido;
+    }
+
+    public LocalDateTime getFechaEstimadaRetiro() {
+        return fechaEstimadaRetiro;
+    }
+
+    public void setFechaEstimadaRetiro(LocalDateTime fechaEstimadaRetiro) {
+        this.fechaEstimadaRetiro = fechaEstimadaRetiro;
     }
 
     public List<DetalleVentaEntity> getDetalles() {

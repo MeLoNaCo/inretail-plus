@@ -171,7 +171,11 @@
                                         <td th:text="${#temporals.format(v.fecha, 'dd/MM/yyyy')}">fecha</td>
                                         <td class="text-success fw-bold"
                                             th:text="'S/ ' + ${#numbers.formatDecimal(v.total, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td>
-                                        <td><span class="badge bg-success" th:text="${v.estado}">PAGADO</span></td>
+                                        <td>
+                                            <span class="badge"
+                                                  th:classappend="${v.estado == 'ENTREGADO'} ? 'bg-success' : (${v.estado == 'CANCELADO'} ? 'bg-danger' : (${v.estado == 'LISTO'} ? 'bg-info' : 'bg-warning'))"
+                                                  th:text="${v.estadoEtiqueta}">Recibido</span>
+                                        </td>
                                         <td class="text-end">
                                             <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal"
                                                     th:data-bs-target="'#modalVenta' + ${v.id}">Ver detalle</button>

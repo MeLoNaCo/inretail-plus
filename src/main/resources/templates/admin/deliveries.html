@@ -189,7 +189,7 @@
                             <tbody>
                             <tr th:each="d : ${deliveries}">
                                 <td class="fw-semibold kpi-number"
-                                    th:text="${d.idVenta != null} ? ('#HG-' + ${d.idVenta}) : '—'">#HG-0</td>
+                                    th:text="${d.idVenta != null} ? ('#IN-' + ${d.idVenta}) : '—'">#IN-0</td>
                                 <td>
                                     <span class="badge rounded-pill px-2.5 py-1 fw-medium"
                                           th:classappend="${d.estado == 'ENTREGADO'} ? 'badge-soft-success' : (${d.estado == 'EN_REPARTO'} ? 'badge-soft-info' : 'badge-soft-warning')"

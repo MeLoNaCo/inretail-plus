@@ -34,6 +34,12 @@ public class VentaAdapter {
         venta.setDescuento(entity.getDescuento());
         venta.setIgv(entity.getIgv());
         venta.setTotalPagar(entity.getTotalPagar());
+        venta.setIdTienda(entity.getTienda() != null ? entity.getTienda().getId() : null);
+        venta.setTiendaNombre(entity.getTienda() != null ? entity.getTienda().getNombre() : null);
+        venta.setModalidad(entity.getModalidad());
+        venta.setCodigoRetiro(entity.getCodigoRetiro());
+        venta.setRetiroAsistido(entity.isRetiroAsistido());
+        venta.setFechaEstimadaRetiro(entity.getFechaEstimadaRetiro());
 
         venta.setDetalles(
                 entity.getDetalles() != null
@@ -60,8 +66,18 @@ public class VentaAdapter {
 
         String estadoFinal = (model.getEstado() != null && !model.getEstado().isBlank())
                 ? model.getEstado()
-                : "PAGADO";
+                : "RECIBIDO";
         entity.setEstado(estadoFinal);
+        entity.setModalidad(model.getModalidad());
+        entity.setCodigoRetiro(model.getCodigoRetiro());
+        entity.setRetiroAsistido(model.isRetiroAsistido());
+        entity.setFechaEstimadaRetiro(model.getFechaEstimadaRetiro());
+
+        if (model.getIdTienda() != null) {
+            com.inretailplus.entity.TiendaEntity tienda = new com.inretailplus.entity.TiendaEntity();
+            tienda.setId(model.getIdTienda());
+            entity.setTienda(tienda);
+        }
 
         entity.setTotal(model.getTotal());
         entity.setDescuento(model.getDescuento());

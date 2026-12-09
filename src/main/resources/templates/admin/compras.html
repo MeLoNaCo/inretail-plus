@@ -58,8 +58,8 @@
                             </td>
                             <td>
                                 <span class="badge"
-                                      th:classappend="${v.estado == 'PAGADO'} ? 'text-bg-success' : 'text-bg-warning'"
-                                      th:text="${v.estado}">Pagado</span>
+                                      th:classappend="${v.estado == 'ENTREGADO'} ? 'text-bg-success' : (${v.estado == 'CANCELADO'} ? 'text-bg-danger' : (${v.estado == 'LISTO'} ? 'text-bg-info' : 'text-bg-warning'))"
+                                      th:text="${v.estadoEtiqueta}">Recibido</span>
                             </td>
                             <td class="text-end">
                                 <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"

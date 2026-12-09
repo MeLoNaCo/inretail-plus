@@ -52,7 +52,7 @@
                         <tr th:each="r : ${reclamos}">
                             <td th:text="${r.id}">1</td>
                             <td th:text="'Usuario #' + ${r.idUsuario}">Usuario</td>
-                            <td th:text="${r.idVenta != null} ? ('#HG-' + ${r.idVenta}) : '-'">-</td>
+                            <td th:text="${r.idVenta != null} ? ('#IN-' + ${r.idVenta}) : '-'">-</td>
                             <td th:text="${r.motivo}">Motivo</td>
                             <td>
                                 <span class="badge"

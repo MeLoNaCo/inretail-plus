@@ -27,7 +27,7 @@ Desarrollar una plataforma web responsive que centralice la venta online de prod
 
 ## Estado actual
 
-El proyecto se encuentra implementado con **Spring Boot, Thymeleaf, JPA, Spring Security y H2**. Incluye catálogo, carrito, checkout, panel administrativo, tiendas y stock por tienda.
+El proyecto se encuentra implementado con **Spring Boot, Thymeleaf, JPA, Spring Security y H2**. Incluye catálogo, carrito, checkout con modalidad **retiro express / domicilio**, reserva con descuento de stock por tienda, código de retiro simulado de 6 dígitos, seguimiento de pedidos para el cliente, panel administrativo de pedidos (filtros por estado y tienda, y avance **Recibido → Listo → Entregado** desde la tabla), tiendas y stock por tienda.
 
 ## Ejecución
 
@@ -167,6 +167,19 @@ Proyecto---Marcos-de-desarrollo-web/
 | RF-19 | Consulta de usuarios | El administrador podrá consultar los usuarios activos. |
 | RF-20 | Reporte de stock | El administrador podrá consultar y controlar el stock de productos. |
 
+
+## Reglas de negocio
+
+| ID | Regla |
+|---|---|
+| RN-01 | Solo los clientes con un pedido no cancelado que incluya el producto pueden registrar una reseña. |
+| RN-02 | Cada usuario puede tener una sola reseña por producto. |
+| RN-03 | El descuento VIP es 5% (vip1), 10% (vip2) y 15% (vip3). |
+| RN-04 | El envío es gratis en compras mayores a S/ 200 y solo aplica a la modalidad DOMICILIO. |
+| RN-05 | Todo pedido nuevo nace en estado RECIBIDO y cuenta como pagado para reportes, membresía VIP y compra verificada. |
+| RN-06 | El stock por tienda nunca puede ser negativo. |
+| RN-07 | Un pedido solo puede modificarse o cancelarse mientras está en estado RECIBIDO; al hacerlo se repone o ajusta el stock de la tienda. |
+| RN-08 | Un pedido solo puede reservarse en una tienda que tenga stock suficiente de todos los productos del carrito. |
 
 ## Notas
 

@@ -30,8 +30,9 @@ public interface ResenaRepository extends JpaRepository<ResenaEntity, Long> {
             "WHERE r.oculta = false GROUP BY r.producto.id")
     List<Object[]> resumenPorProducto();
 
-    // Validación de compra: el usuario tiene una venta PAGADA que incluye el producto
+    // Validación de compra: el usuario tiene un pedido no cancelado que incluye el producto
     @Query("SELECT COUNT(d) FROM DetalleVenta d WHERE d.producto.id = :idProducto " +
-            "AND d.venta.usuario.id = :idUsuario AND d.venta.estado = 'PAGADO'")
+            "AND d.venta.usuario.id = :idUsuario " +
+            "AND (d.venta.estado IS NULL OR d.venta.estado <> 'CANCELADO')")
     long contarCompras(@Param("idProducto") Long idProducto, @Param("idUsuario") Long idUsuario);
 }

@@ -35,6 +35,7 @@ public class ReportesController {
 
         model.addAttribute("categorias", reporteService.ventasPorCategoria());
         model.addAttribute("topProductos", reporteService.productosMasVendidos(5));
+        model.addAttribute("pedidosEstado", reporteService.pedidosPorEstado());
         return "admin/reportes";
     }
 }

@@ -36,6 +36,10 @@ public class DeliveryService {
         if (venta == null || venta.getId() == null) {
             return;
         }
+        // El delivery y los vehículos solo se usan en pedidos a domicilio.
+        if (!"DOMICILIO".equals(venta.getModalidad())) {
+            return;
+        }
         if (deliveryRepository.findByIdVenta(venta.getId()).isPresent()) {
             return;
         }
@@ -82,6 +86,14 @@ public class DeliveryService {
     @Transactional(readOnly = true)
     public DeliveryEntity buscarPorVenta(Long idVenta) {
         return deliveryRepository.findByIdVenta(idVenta).orElse(null);
+    }
+
+    @Transactional
+    public void eliminarPorVenta(Long idVenta) {
+        if (idVenta == null) {
+            return;
+        }
+        deliveryRepository.findByIdVenta(idVenta).ifPresent(deliveryRepository::delete);
     }
 
     @Transactional

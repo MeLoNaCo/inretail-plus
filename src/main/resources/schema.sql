@@ -77,8 +77,15 @@ CREATE TABLE venta (
     descuento DOUBLE DEFAULT 0 NOT NULL,
     igv DOUBLE DEFAULT 0 NOT NULL,
     total_pagar DOUBLE DEFAULT 0 NOT NULL,
-    estado VARCHAR(50) DEFAULT 'PAGADO',
-    CONSTRAINT fk_venta_usuario FOREIGN KEY (usuario) REFERENCES usuario(id)
+    id_tienda BIGINT,
+    modalidad VARCHAR(30),
+    codigo_retiro VARCHAR(6),
+    retiro_asistido BOOLEAN DEFAULT FALSE NOT NULL,
+    fecha_estimada_retiro TIMESTAMP,
+    estado VARCHAR(50) DEFAULT 'RECIBIDO',
+    CONSTRAINT uq_venta_codigo_retiro UNIQUE (codigo_retiro),
+    CONSTRAINT fk_venta_usuario FOREIGN KEY (usuario) REFERENCES usuario(id),
+    CONSTRAINT fk_venta_tienda FOREIGN KEY (id_tienda) REFERENCES tienda(id)
 );
 
 -- 5. Tabla Detalle Venta

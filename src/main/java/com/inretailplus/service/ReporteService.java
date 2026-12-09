@@ -28,6 +28,8 @@ public class ReporteService {
                           List<Integer> compradores, List<Long> productos, List<Double> ticket,
                           double totalMes, int ordenesMes, double ticketMes) {}
 
+    public record FilaEstado(String estado, long cantidad) {}
+
     private final VentaRepository ventaRepository;
     private final DetalleVentaRepository detalleRepository;
 
@@ -40,6 +42,7 @@ public class ReporteService {
     public Reporte generarReporte() {
         Map<YearMonth, List<VentaEntity>> porMes = ventaRepository.findAll().stream()
                 .filter(v -> v.getFecha() != null)
+                .filter(v -> v.getEstado() == null || !"CANCELADO".equals(v.getEstado()))
                 .collect(Collectors.groupingBy(v -> YearMonth.from(v.getFecha())));
 
         List<String> meses = new ArrayList<>();
@@ -92,5 +95,24 @@ public class ReporteService {
 
     private double redondear(double v) {
         return Math.round(v * 100.0) / 100.0;
+    }
+
+    @Transactional(readOnly = true)
+    public List<FilaEstado> pedidosPorEstado() {
+        List<String> orden = List.of("RECIBIDO", "LISTO", "ENTREGADO", "CANCELADO");
+        Map<String, Long> conteo = ventaRepository.findAll().stream()
+                .filter(v -> v.getEstado() != null && !v.getEstado().isBlank())
+                .collect(Collectors.groupingBy(VentaEntity::getEstado, Collectors.counting()));
+
+        List<FilaEstado> filas = new ArrayList<>();
+        for (String estado : orden) {
+            filas.add(new FilaEstado(estado, conteo.getOrDefault(estado, 0L)));
+        }
+        conteo.forEach((estado, cantidad) -> {
+            if (!orden.contains(estado)) {
+                filas.add(new FilaEstado(estado, cantidad));
+            }
+        });
+        return filas;
     }
 }

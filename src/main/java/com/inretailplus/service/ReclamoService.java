@@ -34,7 +34,7 @@ public class ReclamoService {
                     .stream()
                     .anyMatch(r -> idVenta.equals(r.getIdVenta()));
             if (yaReclamado) {
-                return "Ya registraste un reclamo para el pedido #HG-" + idVenta;
+                return "Ya registraste un reclamo para el pedido #IN-" + idVenta;
             }
         }
 

@@ -13,10 +13,15 @@ public interface VentaRepository extends JpaRepository<VentaEntity, Long> {
 
     List<VentaEntity> findByUsuarioIdOrderByFechaDesc(Long idUsuario);
 
-    @Query("SELECT COALESCE(SUM(v.total + v.envio), 0) FROM venta v")
+    @Query("SELECT COALESCE(SUM(v.total + v.envio), 0) FROM venta v " +
+            "WHERE v.estado IS NULL OR v.estado <> 'CANCELADO'")
     double sumarTotalVentas();
 
     @Query("SELECT COALESCE(SUM(v.total), 0) FROM venta v " +
-            "WHERE v.usuario.id = :idUsuario AND v.estado = 'PAGADO'")
+            "WHERE v.usuario.id = :idUsuario AND (v.estado IS NULL OR v.estado <> 'CANCELADO')")
     double sumarComprasPagadasPorUsuario(@Param("idUsuario") Long idUsuario);
+
+    long countByEstadoNot(String estado);
+
+    boolean existsByCodigoRetiro(String codigoRetiro);
 }

@@ -3,12 +3,14 @@ package com.inretailplus.service;
 import com.inretailplus.entity.ProductoEntity;
 import com.inretailplus.entity.StockTiendaEntity;
 import com.inretailplus.entity.TiendaEntity;
+import com.inretailplus.model.DetalleVenta;
 import com.inretailplus.repository.ProductoRepository;
 import com.inretailplus.repository.StockTiendaRepository;
 import com.inretailplus.repository.TiendaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -243,5 +245,124 @@ public class StockTiendaService {
     private TiendaEntity primeraTiendaActiva() {
         List<TiendaEntity> activas = tiendaRepository.findByActivoTrueOrderByNombreAsc();
         return activas.isEmpty() ? null : activas.get(0);
+    }
+
+    @Transactional(readOnly = true)
+    public int stockEnTienda(Long productoId, Long tiendaId) {
+        if (productoId == null || tiendaId == null) {
+            return 0;
+        }
+        return stockTiendaRepository.findByProductoIdAndTiendaId(productoId, tiendaId)
+                .map(StockTiendaEntity::getCantidad)
+                .orElse(0);
+    }
+
+    /**
+     * Devuelve las tiendas activas que tienen stock suficiente de todos los productos del carrito.
+     * RN-08: solo se puede reservar en una tienda con stock suficiente.
+     */
+    @Transactional(readOnly = true)
+    public List<TiendaEntity> tiendasConStockSuficiente(List<DetalleVenta> items) {
+        Map<Long, Integer> requerido = new LinkedHashMap<>();
+        if (items != null) {
+            for (DetalleVenta d : items) {
+                if (d.getProducto() == null || d.getProducto().getId() == null || d.getCantidad() <= 0) {
+                    continue;
+                }
+                requerido.merge(d.getProducto().getId(), d.getCantidad(), Integer::sum);
+            }
+        }
+
+        List<TiendaEntity> disponibles = new ArrayList<>();
+        for (TiendaEntity tienda : tiendaRepository.findByActivoTrueOrderByNombreAsc()) {
+            boolean alcanza = true;
+            for (Map.Entry<Long, Integer> e : requerido.entrySet()) {
+                if (stockEnTienda(e.getKey(), tienda.getId()) < e.getValue()) {
+                    alcanza = false;
+                    break;
+                }
+            }
+            if (alcanza) {
+                disponibles.add(tienda);
+            }
+        }
+        return disponibles;
+    }
+
+    /**
+     * Descuenta stock real de una tienda concreta (RN-06 / RN-08).
+     */
+    @Transactional
+    public void descontarStockDeTienda(Long productoId, Long tiendaId, int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
+        }
+        ProductoEntity producto = productoRepository.findById(productoId)
+                .orElseThrow(() -> new IllegalStateException("Producto no encontrado"));
+        TiendaEntity tienda = tiendaRepository.findById(tiendaId)
+                .orElseThrow(() -> new IllegalStateException("Tienda no encontrada"));
+        if (!tienda.isActivo()) {
+            throw new IllegalStateException("La tienda está inactiva: " + tienda.getNombre());
+        }
+
+        StockTiendaEntity stock = stockTiendaRepository
+                .findByProductoIdAndTiendaId(productoId, tiendaId)
+                .orElse(null);
+        int disponible = stock == null ? 0 : stock.getCantidad();
+        if (disponible < cantidad) {
+            throw new IllegalStateException("Stock insuficiente en Tienda " + tienda.getNombre()
+                    + " para " + producto.getNombre() + " (quedan " + disponible + ")");
+        }
+        stock.setCantidad(disponible - cantidad);
+        stockTiendaRepository.save(stock);
+        sincronizarProducto(productoId);
+    }
+
+    /**
+     * Repone stock en una tienda concreta (cancelaciones o reducción de cantidades).
+     */
+    @Transactional
+    public void reponerStock(Long productoId, Long tiendaId, int cantidad) {
+        if (cantidad <= 0) {
+            return;
+        }
+        ProductoEntity producto = productoRepository.findById(productoId)
+                .orElseThrow(() -> new IllegalStateException("Producto no encontrado"));
+        TiendaEntity tienda = tiendaRepository.findById(tiendaId)
+                .orElseThrow(() -> new IllegalStateException("Tienda no encontrada"));
+
+        StockTiendaEntity stock = stockTiendaRepository
+                .findByProductoIdAndTiendaId(productoId, tiendaId)
+                .orElseGet(() -> new StockTiendaEntity(producto, tienda, 0));
+        stock.setCantidad(stock.getCantidad() + cantidad);
+        stockTiendaRepository.save(stock);
+        sincronizarProducto(productoId);
+    }
+
+    /**
+     * Repone stock sin tienda asociada (pedidos a domicilio): se devuelve a la primera tienda activa.
+     */
+    @Transactional
+    public void reponerStockGlobal(Long productoId, int cantidad) {
+        if (cantidad <= 0) {
+            return;
+        }
+        TiendaEntity tienda = primeraTiendaActiva();
+        if (tienda == null) {
+            throw new IllegalStateException("No hay tiendas activas para reponer stock");
+        }
+        reponerStock(productoId, tienda.getId(), cantidad);
+    }
+
+    /**
+     * Ajusta el stock de una tienda concreta: delta > 0 descuenta, delta < 0 repone.
+     */
+    @Transactional
+    public void ajustarStockDeTienda(Long productoId, Long tiendaId, int delta) {
+        if (delta > 0) {
+            descontarStockDeTienda(productoId, tiendaId, delta);
+        } else if (delta < 0) {
+            reponerStock(productoId, tiendaId, -delta);
+        }
     }
 }

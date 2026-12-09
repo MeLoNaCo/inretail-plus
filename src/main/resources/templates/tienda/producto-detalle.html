@@ -84,7 +84,7 @@
                     <div class="mt-auto">
                         <form th:if="${producto.stock > 0}" th:action="@{/carrito/agregar}" method="post">
                             <input type="hidden" name="id" th:value="${producto.id}">
-                            <button type="submit" class="btn btn-success"><i class="bi bi-cart-plus me-1"></i>Agregar al carrito</button>
+                            <button type="submit" class="btn btn-success"><i class="bi bi-bag-check me-1"></i>Reservar y recoger</button>
                         </form>
                         <span th:if="${producto.stock <= 0}" class="badge text-bg-secondary fs-6">Agotado</span>
                     </div>

@@ -172,4 +172,36 @@ public class MembresiaVipService {
     public double getNivel1() { return nivel1; }
     public double getNivel2() { return nivel2; }
     public double getNivel3() { return nivel3; }
+
+    /**
+     * Recalcula monto acumulado y nivel (permite bajar de nivel) tras cancelar o modificar un pedido.
+     */
+    @Transactional
+    public void sincronizarNivel(Long idUsuario) {
+        if (idUsuario == null) {
+            return;
+        }
+        double gasto = ventaRepository.sumarComprasPagadasPorUsuario(idUsuario);
+        String nivelCalculado = nivelSegunGasto(gasto);
+        MembresiaVipEntity membresia = membresiaVipRepository.findByIdUsuario(idUsuario).orElse(null);
+
+        if (nivelCalculado == null) {
+            if (membresia != null) {
+                membresiaVipRepository.delete(membresia);
+            }
+            return;
+        }
+
+        if (membresia == null) {
+            membresia = new MembresiaVipEntity();
+            membresia.setIdUsuario(idUsuario);
+            membresia.setNivel(nivelCalculado);
+            membresia.setFechaAlta(LocalDateTime.now());
+        } else if (!nivelCalculado.equals(membresia.getNivel())) {
+            membresia.setFechaActualizacion(LocalDateTime.now());
+        }
+        membresia.setNivel(nivelCalculado);
+        membresia.setMontoAcumulado(gasto);
+        membresiaVipRepository.save(membresia);
+    }
 }

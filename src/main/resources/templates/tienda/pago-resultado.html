@@ -23,20 +23,41 @@
                 <i class="bi bi-check-circle-fill text-success display-1"></i>
             </div>
 
-            <h1 class="text-dark fw-bold mb-2">¡Pago Exitoso!</h1>
-            <p class="text-secondary mb-4">Tu transacción ha sido procesada correctamente y el inventario ha sido
+            <h1 class="text-dark fw-bold mb-2">¡Pedido registrado!</h1>
+            <p class="text-secondary mb-4">Tu pedido fue procesado correctamente y el inventario de la tienda ha sido
                 actualizado en nuestro sistema.</p>
+
+            <div th:if="${venta.codigoRetiro != null}" class="card border-info text-center p-3 mb-4">
+                <div class="small text-secondary">Código de retiro</div>
+                <div class="display-5 fw-bold text-info" th:text="${venta.codigoRetiro}">000000</div>
+                <div class="small text-secondary mt-1"
+                     th:if="${venta.fechaEstimadaRetiro != null}"
+                     th:text="'Retiro estimado: ' + ${#temporals.format(venta.fechaEstimadaRetiro, 'dd/MM/yyyy HH:mm')}">
+                    Retiro estimado
+                </div>
+                <div class="small text-secondary" th:if="${venta.retiroAsistido}">
+                    <i class="bi bi-person-wheelchair me-1"></i>Retiro asistido solicitado
+                </div>
+            </div>
 
             <div class="card bg-white border-secondary text-start p-3 mb-4">
                 <h5 class="text-info border-bottom border-secondary pb-2 mb-3"><i class="bi bi-receipt"></i> Detalle
                     del Comprobante</h5>
                 <div class="d-flex justify-content-between text-secondary mb-1">
                     <span>N° de Operación:</span>
-                    <span class="text-dark fw-bold" th:text="'#HG-' + ${venta.id}">#HG-1</span>
+                    <span class="text-dark fw-bold" th:text="'#IN-' + ${venta.id}">#IN-1</span>
                 </div>
                 <div class="d-flex justify-content-between text-secondary mb-1">
                     <span>Fecha:</span>
                     <span class="text-dark" th:text="${#temporals.format(venta.fecha, 'dd/MM/yyyy HH:mm')}">fecha</span>
+                </div>
+                <div class="d-flex justify-content-between text-secondary mb-1">
+                    <span>Modalidad:</span>
+                    <span class="text-dark" th:text="${venta.modalidadEtiqueta}">Retiro express</span>
+                </div>
+                <div class="d-flex justify-content-between text-secondary mb-1" th:if="${venta.tiendaNombre != null}">
+                    <span>Tienda:</span>
+                    <span class="text-dark" th:text="${venta.tiendaNombre}">Centro</span>
                 </div>
                 <div class="d-flex justify-content-between text-secondary mb-1">
                     <span>Método de Pago:</span>
@@ -46,7 +67,7 @@
                     <span>Cliente:</span>
                     <span class="text-dark" th:text="${venta.nombreComprador}">Cliente</span>
                 </div>
-                <div class="d-flex justify-content-between text-secondary mb-1">
+                <div class="d-flex justify-content-between text-secondary mb-1" th:if="${venta.direccion != null}">
                     <span>Dirección:</span>
                     <span class="text-dark" th:text="${venta.direccion}">Dirección</span>
                 </div>

@@ -123,6 +123,26 @@
                 </div>
             </div>
 
+            <!-- Pedidos por estado -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Pedidos por Estado</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                            <tr><th>Estado</th><th>Cantidad</th></tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="pe : ${pedidosEstado}">
+                                <td th:text="${pe.estado}">RECIBIDO</td>
+                                <td class="fw-bold" th:text="${pe.cantidad}">0</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
             <!-- Ventas por categoría -->
             <div class="card mb-4">
                 <div class="card-body">
