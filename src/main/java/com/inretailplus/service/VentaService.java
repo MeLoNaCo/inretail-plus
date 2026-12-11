@@ -92,7 +92,7 @@ public class VentaService {
      */
     @Transactional
     public Venta crearPedido(Usuario usuario, List<DetalleVenta> items, String nombre, String direccion,
-                             String modalidad, Long idTienda,
+                             String modalidad, Long idTienda, boolean retiroAsistido,
                              double envio, int descuentoPct) {
         if (usuario == null || usuario.getId() == null) {
             throw new IllegalArgumentException("La venta requiere un usuario");
@@ -153,6 +153,7 @@ public class VentaService {
         venta.setIdTienda(tienda != null ? tienda.getId() : null);
         venta.setFechaEstimadaRetiro(fechaEstimada);
         venta.setCodigoRetiro(codigoRetiro);
+        venta.setRetiroAsistido(retiroAsistido);
         venta.setEstado(RECIBIDO);
 
         // Copiamos cada línea con el precio ya rebajado por el descuento VIP.

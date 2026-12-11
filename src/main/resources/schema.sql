@@ -79,6 +79,7 @@ CREATE TABLE venta (
     id_tienda BIGINT,
     modalidad VARCHAR(30),
     codigo_retiro VARCHAR(6),
+    retiro_asistido BOOLEAN DEFAULT FALSE NOT NULL,
     fecha_estimada_retiro TIMESTAMP,
     estado VARCHAR(50) DEFAULT 'RECIBIDO',
     CONSTRAINT uq_venta_codigo_retiro UNIQUE (codigo_retiro),

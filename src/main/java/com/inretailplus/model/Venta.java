@@ -23,6 +23,7 @@ public class Venta {
     private String tiendaNombre;
     private String modalidad;
     private String codigoRetiro;
+    private boolean retiroAsistido;
     private LocalDateTime fechaEstimadaRetiro;
 
     public Venta() {
@@ -87,6 +88,9 @@ public class Venta {
 
     public String getCodigoRetiro() { return codigoRetiro; }
     public void setCodigoRetiro(String codigoRetiro) { this.codigoRetiro = codigoRetiro; }
+
+    public boolean isRetiroAsistido() { return retiroAsistido; }
+    public void setRetiroAsistido(boolean retiroAsistido) { this.retiroAsistido = retiroAsistido; }
 
     public LocalDateTime getFechaEstimadaRetiro() { return fechaEstimadaRetiro; }
     public void setFechaEstimadaRetiro(LocalDateTime fechaEstimadaRetiro) { this.fechaEstimadaRetiro = fechaEstimadaRetiro; }

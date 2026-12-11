@@ -81,25 +81,25 @@ UPDATE producto p SET stock = (
 
 -- PEDIDOS DE EJEMPLO (los históricos se asignan a Tienda Centro)
 INSERT INTO venta (fecha, usuario, nombre_comprador, direccion, total, estado,
-                   id_tienda, modalidad, codigo_retiro, fecha_estimada_retiro) VALUES
+                   id_tienda, modalidad, codigo_retiro, retiro_asistido, fecha_estimada_retiro) VALUES
     (DATEADD('MONTH', -5, CURRENT_TIMESTAMP()), 2, 'Juan Pérez', 'Retiro en Tienda Centro', 0, 'ENTREGADO',
-     1, 'RETIRO_EXPRESS', '100001', DATEADD('HOUR', 1, DATEADD('MONTH', -5, CURRENT_TIMESTAMP()))),
+     1, 'RETIRO_EXPRESS', '100001', FALSE, DATEADD('HOUR', 1, DATEADD('MONTH', -5, CURRENT_TIMESTAMP()))),
     (DATEADD('MONTH', -4, CURRENT_TIMESTAMP()), 2, 'Juan Pérez', 'Retiro en Tienda Centro', 0, 'ENTREGADO',
-     1, 'RETIRO_EXPRESS', '100002', DATEADD('HOUR', 1, DATEADD('MONTH', -4, CURRENT_TIMESTAMP()))),
+     1, 'RETIRO_EXPRESS', '100002', FALSE, DATEADD('HOUR', 1, DATEADD('MONTH', -4, CURRENT_TIMESTAMP()))),
     (DATEADD('MONTH', -3, CURRENT_TIMESTAMP()), 3, 'Jose Pérez', 'Retiro en Tienda Centro', 0, 'ENTREGADO',
-     1, 'RETIRO_EXPRESS', '100003', DATEADD('HOUR', 1, DATEADD('MONTH', -3, CURRENT_TIMESTAMP()))),
+     1, 'RETIRO_EXPRESS', '100003', FALSE, DATEADD('HOUR', 1, DATEADD('MONTH', -3, CURRENT_TIMESTAMP()))),
     (DATEADD('MONTH', -2, CURRENT_TIMESTAMP()), 3, 'Jose Pérez', 'Retiro en Tienda Centro', 0, 'ENTREGADO',
-     1, 'RETIRO_EXPRESS', '100004', DATEADD('HOUR', 1, DATEADD('MONTH', -2, CURRENT_TIMESTAMP()))),
+     1, 'RETIRO_EXPRESS', '100004', FALSE, DATEADD('HOUR', 1, DATEADD('MONTH', -2, CURRENT_TIMESTAMP()))),
     (DATEADD('MONTH', -1, CURRENT_TIMESTAMP()), 2, 'Juan Pérez', 'Retiro en Tienda Centro', 0, 'LISTO',
-     1, 'RETIRO_EXPRESS', '100005', DATEADD('HOUR', 1, DATEADD('MONTH', -1, CURRENT_TIMESTAMP()))),
+     1, 'RETIRO_EXPRESS', '100005', FALSE, DATEADD('HOUR', 1, DATEADD('MONTH', -1, CURRENT_TIMESTAMP()))),
     (CURRENT_TIMESTAMP(), 3, 'Jose Pérez', 'Retiro en Tienda Centro', 0, 'RECIBIDO',
-     1, 'RETIRO_EXPRESS', '100006', DATEADD('HOUR', 1, CURRENT_TIMESTAMP())),
+     1, 'RETIRO_EXPRESS', '100006', FALSE, DATEADD('HOUR', 1, CURRENT_TIMESTAMP())),
     (CURRENT_TIMESTAMP(), 2, 'Juan Pérez', 'Retiro en Tienda Centro', 0, 'RECIBIDO',
-     1, 'RETIRO_EXPRESS', '100007', DATEADD('HOUR', 1, CURRENT_TIMESTAMP())),
+     1, 'RETIRO_EXPRESS', '100007', TRUE, DATEADD('HOUR', 1, CURRENT_TIMESTAMP())),
     (CURRENT_TIMESTAMP(), 2, 'Juan Pérez', 'Av. Siempre Viva 123, Lima', 0, 'RECIBIDO',
-     NULL, 'DOMICILIO', NULL, NULL),
+     NULL, 'DOMICILIO', NULL, FALSE, NULL),
     (CURRENT_TIMESTAMP(), 3, 'Jose Pérez', 'Jr. Los Olivos 456, Lima', 0, 'LISTO',
-     NULL, 'DOMICILIO', NULL, NULL);
+     NULL, 'DOMICILIO', NULL, FALSE, NULL);
 
 -- DETALLES DE VENTA (precio_unitario incluye la oferta vigente)
 INSERT INTO detalle_venta (id_producto, cantidad, precio_unitario, id_venta) VALUES

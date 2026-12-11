@@ -89,6 +89,9 @@
                                 <div th:if="${v.tiendaNombre != null}" th:text="'Tienda: ' + ${v.tiendaNombre}">Tienda</div>
                                 <div th:if="${v.fechaEstimadaRetiro != null}"
                                      th:text="'Retiro estimado: ' + ${#temporals.format(v.fechaEstimadaRetiro, 'dd/MM/yyyy HH:mm')}">Retiro</div>
+                                <div th:if="${v.retiroAsistido}" class="text-info fw-semibold">
+                                    Retiro asistido solicitado: Sí
+                                </div>
                             </div>
                         </div>
 

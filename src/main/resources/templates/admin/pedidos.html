@@ -78,6 +78,7 @@
                             <th>Código</th>
                             <th>Total</th>
                             <th>Estado</th>
+                            <th>Asistido</th>
                             <th class="text-end" style="width: 230px;">Acciones</th>
                         </tr>
                         </thead>
@@ -96,6 +97,10 @@
                                       th:classappend="${v.estado == 'ENTREGADO'} ? 'text-bg-success' : (${v.estado == 'CANCELADO'} ? 'text-bg-danger' : (${v.estado == 'LISTO'} ? 'text-bg-info' : 'text-bg-warning'))"
                                       th:text="${v.estadoEtiqueta}">Recibido</span>
                             </td>
+                            <td>
+                                <span th:if="${v.retiroAsistido}" class="badge text-bg-info">Sí</span>
+                                <span th:unless="${v.retiroAsistido}" class="text-secondary small">No</span>
+                            </td>
                             <td class="text-end text-nowrap">
                                 <div class="d-flex gap-2 justify-content-end">
                                     <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
@@ -112,7 +117,7 @@
                             </td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(pedidos)}">
-                            <td colspan="9" class="text-center text-secondary">No hay pedidos con esos filtros.</td>
+                            <td colspan="10" class="text-center text-secondary">No hay pedidos con esos filtros.</td>
                         </tr>
                         </tbody>
                     </table>
@@ -134,6 +139,7 @@
                                 <div class="col-md-6" th:text="'Tienda: ' + (${v.tiendaNombre != null} ? ${v.tiendaNombre} : '—')">Tienda</div>
                                 <div class="col-md-6" th:text="'Código: ' + (${v.codigoRetiro != null} ? ${v.codigoRetiro} : '—')">Código</div>
                                 <div class="col-md-6" th:text="'Dirección: ' + ${v.direccion}">Dirección</div>
+                                <div class="col-md-6" th:text="'Retiro asistido: ' + (${v.retiroAsistido} ? 'Sí' : 'No')">Asistido</div>
                             </div>
                             <table class="table table-sm align-middle">
                                 <thead>

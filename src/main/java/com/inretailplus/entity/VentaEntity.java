@@ -37,6 +37,9 @@ public class VentaEntity {
     @Column(name = "codigo_retiro", unique = true)
     private String codigoRetiro;
 
+    @Column(name = "retiro_asistido")
+    private boolean retiroAsistido;
+
     @Column(name = "fecha_estimada_retiro")
     private LocalDateTime fechaEstimadaRetiro;
 
@@ -133,6 +136,14 @@ public class VentaEntity {
 
     public void setCodigoRetiro(String codigoRetiro) {
         this.codigoRetiro = codigoRetiro;
+    }
+
+    public boolean isRetiroAsistido() {
+        return retiroAsistido;
+    }
+
+    public void setRetiroAsistido(boolean retiroAsistido) {
+        this.retiroAsistido = retiroAsistido;
     }
 
     public LocalDateTime getFechaEstimadaRetiro() {
