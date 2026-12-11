@@ -1,7 +1,6 @@
 DROP TABLE IF EXISTS resena;
 DROP TABLE IF EXISTS reclamo;
 DROP TABLE IF EXISTS membresia_vip;
-DROP TABLE IF EXISTS delivery;
 DROP TABLE IF EXISTS detalle_venta;
 DROP TABLE IF EXISTS venta;
 DROP TABLE IF EXISTS stock_tienda;
@@ -80,7 +79,6 @@ CREATE TABLE venta (
     id_tienda BIGINT,
     modalidad VARCHAR(30),
     codigo_retiro VARCHAR(6),
-    retiro_asistido BOOLEAN DEFAULT FALSE NOT NULL,
     fecha_estimada_retiro TIMESTAMP,
     estado VARCHAR(50) DEFAULT 'RECIBIDO',
     CONSTRAINT uq_venta_codigo_retiro UNIQUE (codigo_retiro),
@@ -99,32 +97,7 @@ CREATE TABLE detalle_venta (
    CONSTRAINT fk_detalle_venta FOREIGN KEY (id_venta) REFERENCES venta(id)
 );
 
--- 5.5 Tabla Vehiculo
-CREATE TABLE vehiculo (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(255) NOT NULL,
-    placa VARCHAR(50) NOT NULL UNIQUE,
-    tipo_vehiculo VARCHAR(50) NOT NULL,
-    tamano VARCHAR(100) NOT NULL,
-    clasificacion VARCHAR(100) NOT NULL,
-    encargado VARCHAR(255) NOT NULL,
-    activo BOOLEAN DEFAULT TRUE
-);
-
--- 6. Tabla Delivery
-CREATE TABLE delivery (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    id_venta BIGINT NOT NULL UNIQUE,
-    id_vehiculo BIGINT,
-    estado VARCHAR(50) DEFAULT 'PENDIENTE',
-    responsable VARCHAR(255),
-    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    fecha_entrega TIMESTAMP,
-    CONSTRAINT fk_delivery_venta FOREIGN KEY (id_venta) REFERENCES venta(id),
-    CONSTRAINT fk_delivery_vehiculo FOREIGN KEY (id_vehiculo) REFERENCES vehiculo(id)
-);
-
--- 7. Tabla Membresia VIP
+-- 6. Tabla Membresia VIP
 CREATE TABLE membresia_vip (
    id BIGINT AUTO_INCREMENT PRIMARY KEY,
    id_usuario BIGINT NOT NULL UNIQUE,

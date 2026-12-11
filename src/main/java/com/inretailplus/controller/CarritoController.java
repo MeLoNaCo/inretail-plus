@@ -124,7 +124,6 @@ public class CarritoController {
                             @RequestParam(required = false) String direccion,
                             @RequestParam(defaultValue = "DOMICILIO") String modalidad,
                             @RequestParam(required = false) Long idTienda,
-                            @RequestParam(defaultValue = "false") boolean retiroAsistido,
                             Authentication auth,
                             RedirectAttributes redirect) {
         if (carritoService.listar().isEmpty()) {
@@ -146,7 +145,7 @@ public class CarritoController {
 
         try {
             Venta venta = ventaService.crearPedido(usuario, carritoService.listar(),
-                    nombre, direccion, modalidad, idTienda, retiroAsistido, envio, descuentoPct);
+                    nombre, direccion, modalidad, idTienda, envio, descuentoPct);
             carritoService.vaciar();
             return "redirect:/pago-resultado?id=" + venta.getId();
         } catch (IllegalArgumentException | IllegalStateException e) {

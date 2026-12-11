@@ -70,7 +70,8 @@
                         </div>
                         <div class="d-flex justify-content-between small mt-2">
                             <span th:classappend="${v.pasoEstado >= 1} ? 'text-info fw-bold' : 'text-secondary'">Recibido</span>
-                            <span th:classappend="${v.pasoEstado >= 2} ? 'text-info fw-bold' : 'text-secondary'">Listo para retiro</span>
+                            <span th:classappend="${v.pasoEstado >= 2} ? 'text-info fw-bold' : 'text-secondary'"
+                                  th:text="${v.modalidad == 'DOMICILIO'} ? 'En reparto' : 'Listo para retiro'">Listo para retiro</span>
                             <span th:classappend="${v.pasoEstado >= 3} ? 'text-info fw-bold' : 'text-secondary'">Entregado</span>
                         </div>
                     </div>
@@ -88,9 +89,6 @@
                                 <div th:if="${v.tiendaNombre != null}" th:text="'Tienda: ' + ${v.tiendaNombre}">Tienda</div>
                                 <div th:if="${v.fechaEstimadaRetiro != null}"
                                      th:text="'Retiro estimado: ' + ${#temporals.format(v.fechaEstimadaRetiro, 'dd/MM/yyyy HH:mm')}">Retiro</div>
-                                <div th:if="${v.retiroAsistido}" class="text-info fw-semibold">
-                                    <i class="bi bi-person-wheelchair me-1"></i>Retiro asistido solicitado
-                                </div>
                             </div>
                         </div>
 

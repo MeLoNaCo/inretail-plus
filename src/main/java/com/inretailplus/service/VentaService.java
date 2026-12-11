@@ -42,7 +42,6 @@ public class VentaService {
     private final VentaAdapter ventaAdapter;
     private final ProductoRepository productoRepository;
     private final TiendaRepository tiendaRepository;
-    private final DeliveryService deliveryService;
     private final MembresiaVipService membresiaVipService;
     private final StockTiendaService stockTiendaService;
 
@@ -50,14 +49,12 @@ public class VentaService {
                         VentaAdapter ventaAdapter,
                         ProductoRepository productoRepository,
                         TiendaRepository tiendaRepository,
-                        DeliveryService deliveryService,
                         MembresiaVipService membresiaVipService,
                         StockTiendaService stockTiendaService) {
         this.ventaRepository = ventaRepository;
         this.ventaAdapter = ventaAdapter;
         this.productoRepository = productoRepository;
         this.tiendaRepository = tiendaRepository;
-        this.deliveryService = deliveryService;
         this.membresiaVipService = membresiaVipService;
         this.stockTiendaService = stockTiendaService;
     }
@@ -95,7 +92,7 @@ public class VentaService {
      */
     @Transactional
     public Venta crearPedido(Usuario usuario, List<DetalleVenta> items, String nombre, String direccion,
-                             String modalidad, Long idTienda, boolean retiroAsistido,
+                             String modalidad, Long idTienda,
                              double envio, int descuentoPct) {
         if (usuario == null || usuario.getId() == null) {
             throw new IllegalArgumentException("La venta requiere un usuario");
@@ -154,7 +151,6 @@ public class VentaService {
         venta.setDireccion(direccionFinal);
         venta.setModalidad(modalidadFinal);
         venta.setIdTienda(tienda != null ? tienda.getId() : null);
-        venta.setRetiroAsistido(retiroAsistido);
         venta.setFechaEstimadaRetiro(fechaEstimada);
         venta.setCodigoRetiro(codigoRetiro);
         venta.setEstado(RECIBIDO);
@@ -187,10 +183,6 @@ public class VentaService {
             }
         }
 
-        // El delivery y los vehículos solo se usan en pedidos a domicilio.
-        if (DOMICILIO.equals(modalidadFinal)) {
-            deliveryService.generarPendiente(saved);
-        }
         membresiaVipService.evaluarYActualizarNivel(usuario.getId());
 
         venta.setId(saved.getId());
@@ -235,7 +227,6 @@ public class VentaService {
 
         pedido.setEstado(CANCELADO);
         ventaRepository.save(pedido);
-        deliveryService.eliminarPorVenta(pedido.getId());
         membresiaVipService.sincronizarNivel(idUsuario);
         return null;
     }
@@ -386,6 +377,7 @@ public class VentaService {
         if (indice >= ESTADOS.size() - 1) {
             return "El pedido ya fue entregado";
         }
+
         pedido.setEstado(ESTADOS.get(indice + 1));
         ventaRepository.save(pedido);
         return null;

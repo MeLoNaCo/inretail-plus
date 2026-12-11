@@ -1,10 +1,8 @@
 package com.inretailplus.controller;
 
-import com.inretailplus.entity.DeliveryEntity;
 import com.inretailplus.entity.MembresiaVipEntity;
 import com.inretailplus.model.Usuario;
 import com.inretailplus.model.Venta;
-import com.inretailplus.service.DeliveryService;
 import com.inretailplus.service.MembresiaVipService;
 import com.inretailplus.service.ReclamoService;
 import com.inretailplus.service.UsuarioService;
@@ -18,9 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @Controller
 @RequestMapping("/cuenta")
@@ -28,18 +24,15 @@ public class ClienteController {
 
     private final UsuarioService usuarioService;
     private final VentaService ventaService;
-    private final DeliveryService deliveryService;
     private final MembresiaVipService membresiaVipService;
     private final ReclamoService reclamoService;
 
     public ClienteController(UsuarioService usuarioService,
                              VentaService ventaService,
-                             DeliveryService deliveryService,
                              MembresiaVipService membresiaVipService,
                              ReclamoService reclamoService) {
         this.usuarioService = usuarioService;
         this.ventaService = ventaService;
-        this.deliveryService = deliveryService;
         this.membresiaVipService = membresiaVipService;
         this.reclamoService = reclamoService;
     }
@@ -49,19 +42,8 @@ public class ClienteController {
         Usuario usuario = usuarioService.buscarPorEmail(auth.getName());
         List<Venta> misPedidos = ventaService.listarPorUsuario(usuario.getId());
 
-        Map<Long, DeliveryEntity> deliveriesPorVenta = new HashMap<>();
-        for (Venta pedido : misPedidos) {
-            if (pedido != null && pedido.getId() != null) {
-                DeliveryEntity delivery = deliveryService.buscarPorVenta(pedido.getId());
-                if (delivery != null) {
-                    deliveriesPorVenta.put(pedido.getId(), delivery);
-                }
-            }
-        }
-
         model.addAttribute("usuario", usuario);
         model.addAttribute("misPedidos", misPedidos);
-        model.addAttribute("deliveriesPorVenta", deliveriesPorVenta);
         return "auth/seguimiento";
     }
 

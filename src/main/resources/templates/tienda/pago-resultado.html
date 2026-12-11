@@ -35,9 +35,6 @@
                      th:text="'Retiro estimado: ' + ${#temporals.format(venta.fechaEstimadaRetiro, 'dd/MM/yyyy HH:mm')}">
                     Retiro estimado
                 </div>
-                <div class="small text-secondary" th:if="${venta.retiroAsistido}">
-                    <i class="bi bi-person-wheelchair me-1"></i>Retiro asistido solicitado
-                </div>
             </div>
 
             <div class="card bg-white border-secondary text-start p-3 mb-4">

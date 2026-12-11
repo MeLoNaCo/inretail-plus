@@ -38,7 +38,6 @@ public class VentaAdapter {
         venta.setTiendaNombre(entity.getTienda() != null ? entity.getTienda().getNombre() : null);
         venta.setModalidad(entity.getModalidad());
         venta.setCodigoRetiro(entity.getCodigoRetiro());
-        venta.setRetiroAsistido(entity.isRetiroAsistido());
         venta.setFechaEstimadaRetiro(entity.getFechaEstimadaRetiro());
 
         venta.setDetalles(
@@ -70,7 +69,6 @@ public class VentaAdapter {
         entity.setEstado(estadoFinal);
         entity.setModalidad(model.getModalidad());
         entity.setCodigoRetiro(model.getCodigoRetiro());
-        entity.setRetiroAsistido(model.isRetiroAsistido());
         entity.setFechaEstimadaRetiro(model.getFechaEstimadaRetiro());
 
         if (model.getIdTienda() != null) {

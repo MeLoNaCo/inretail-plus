@@ -81,21 +81,25 @@ UPDATE producto p SET stock = (
 
 -- PEDIDOS DE EJEMPLO (los históricos se asignan a Tienda Centro)
 INSERT INTO venta (fecha, usuario, nombre_comprador, direccion, total, estado,
-                   id_tienda, modalidad, codigo_retiro, retiro_asistido, fecha_estimada_retiro) VALUES
+                   id_tienda, modalidad, codigo_retiro, fecha_estimada_retiro) VALUES
     (DATEADD('MONTH', -5, CURRENT_TIMESTAMP()), 2, 'Juan Pérez', 'Retiro en Tienda Centro', 0, 'ENTREGADO',
-     1, 'RETIRO_EXPRESS', '100001', FALSE, DATEADD('HOUR', 1, DATEADD('MONTH', -5, CURRENT_TIMESTAMP()))),
+     1, 'RETIRO_EXPRESS', '100001', DATEADD('HOUR', 1, DATEADD('MONTH', -5, CURRENT_TIMESTAMP()))),
     (DATEADD('MONTH', -4, CURRENT_TIMESTAMP()), 2, 'Juan Pérez', 'Retiro en Tienda Centro', 0, 'ENTREGADO',
-     1, 'RETIRO_EXPRESS', '100002', FALSE, DATEADD('HOUR', 1, DATEADD('MONTH', -4, CURRENT_TIMESTAMP()))),
+     1, 'RETIRO_EXPRESS', '100002', DATEADD('HOUR', 1, DATEADD('MONTH', -4, CURRENT_TIMESTAMP()))),
     (DATEADD('MONTH', -3, CURRENT_TIMESTAMP()), 3, 'Jose Pérez', 'Retiro en Tienda Centro', 0, 'ENTREGADO',
-     1, 'RETIRO_EXPRESS', '100003', FALSE, DATEADD('HOUR', 1, DATEADD('MONTH', -3, CURRENT_TIMESTAMP()))),
+     1, 'RETIRO_EXPRESS', '100003', DATEADD('HOUR', 1, DATEADD('MONTH', -3, CURRENT_TIMESTAMP()))),
     (DATEADD('MONTH', -2, CURRENT_TIMESTAMP()), 3, 'Jose Pérez', 'Retiro en Tienda Centro', 0, 'ENTREGADO',
-     1, 'RETIRO_EXPRESS', '100004', FALSE, DATEADD('HOUR', 1, DATEADD('MONTH', -2, CURRENT_TIMESTAMP()))),
+     1, 'RETIRO_EXPRESS', '100004', DATEADD('HOUR', 1, DATEADD('MONTH', -2, CURRENT_TIMESTAMP()))),
     (DATEADD('MONTH', -1, CURRENT_TIMESTAMP()), 2, 'Juan Pérez', 'Retiro en Tienda Centro', 0, 'LISTO',
-     1, 'RETIRO_EXPRESS', '100005', FALSE, DATEADD('HOUR', 1, DATEADD('MONTH', -1, CURRENT_TIMESTAMP()))),
+     1, 'RETIRO_EXPRESS', '100005', DATEADD('HOUR', 1, DATEADD('MONTH', -1, CURRENT_TIMESTAMP()))),
     (CURRENT_TIMESTAMP(), 3, 'Jose Pérez', 'Retiro en Tienda Centro', 0, 'RECIBIDO',
-     1, 'RETIRO_EXPRESS', '100006', FALSE, DATEADD('HOUR', 1, CURRENT_TIMESTAMP())),
+     1, 'RETIRO_EXPRESS', '100006', DATEADD('HOUR', 1, CURRENT_TIMESTAMP())),
     (CURRENT_TIMESTAMP(), 2, 'Juan Pérez', 'Retiro en Tienda Centro', 0, 'RECIBIDO',
-     1, 'RETIRO_EXPRESS', '100007', TRUE, DATEADD('HOUR', 1, CURRENT_TIMESTAMP()));
+     1, 'RETIRO_EXPRESS', '100007', DATEADD('HOUR', 1, CURRENT_TIMESTAMP())),
+    (CURRENT_TIMESTAMP(), 2, 'Juan Pérez', 'Av. Siempre Viva 123, Lima', 0, 'RECIBIDO',
+     NULL, 'DOMICILIO', NULL, NULL),
+    (CURRENT_TIMESTAMP(), 3, 'Jose Pérez', 'Jr. Los Olivos 456, Lima', 0, 'LISTO',
+     NULL, 'DOMICILIO', NULL, NULL);
 
 -- DETALLES DE VENTA (precio_unitario incluye la oferta vigente)
 INSERT INTO detalle_venta (id_producto, cantidad, precio_unitario, id_venta) VALUES
@@ -105,7 +109,9 @@ INSERT INTO detalle_venta (id_producto, cantidad, precio_unitario, id_venta) VAL
     (7, 2, 7.57, 4), (8, 2, 9.50, 4), (9, 2, 7.90, 4),
     (3, 3, 8.91, 5), (4, 2, 4.20, 5), (5, 4, 5.50, 5),
     (10, 12, 1.50, 6), (12, 3, 5.90, 6), (13, 2, 12.90, 6),
-    (24, 2, 9.00, 7), (21, 2, 8.50, 7), (22, 2, 6.72, 7);
+    (24, 2, 9.00, 7), (21, 2, 8.50, 7), (22, 2, 6.72, 7),
+    (6, 2, 4.80, 8), (10, 6, 1.50, 8),
+    (2, 3, 3.50, 9), (11, 4, 5.85, 9);
 
 UPDATE venta SET total = COALESCE((
     SELECT SUM(d.cantidad * d.precio_unitario) FROM detalle_venta d WHERE d.id_venta = venta.id
